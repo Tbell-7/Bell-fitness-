@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="Bell Fitness — your personal dumbbell and calisthenics training companion.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Bell Fitness</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--card:#1d1d1d;--line:#383838;--muted:#aaa;--gold:#d8b35e;--text:#f6f4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,sans-serif}
+header{padding:24px 18px 18px;background:linear-gradient(135deg,#171717,#333);border-bottom:1px solid #594b2e}
+.brand{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px}.title{font-size:28px;font-weight:900;margin:4px 0}.sub{font-size:11px;letter-spacing:2px;color:#ddd}
+.wrap{max-width:760px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#ffffff12;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:21px}.stat span{font-size:10px;color:#ddd}
+nav{display:flex;border-bottom:1px solid var(--line);gap:4px;position:sticky;top:0;background:var(--bg);z-index:3}.tab{flex:1;padding:13px 4px;border:0;background:none;color:var(--muted);font-weight:800;font-size:12px}.tab.active{color:var(--gold);border-bottom:2px solid var(--gold)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin:13px 0}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}.day{padding:9px 2px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:11px}.day.active{border-color:var(--gold);background:#493b1e}.day small{display:block;margin-top:4px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tag{font-size:10px;background:#493b1e;color:#f0d48c;padding:5px 9px;border-radius:20px;font-weight:800}
+.exercise{padding:12px 0;border-top:1px solid var(--line)}.exercise:first-child{border-top:0}.exhead{display:flex;align-items:flex-start;gap:10px}.exhead input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold);flex-shrink:0}.exname{font-weight:750}.detail{font-size:12px;color:var(--muted);margin-top:3px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 0 30px}.fields label{font-size:11px;color:var(--muted)}input[type=number],input[type=text]{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:#111;color:white;margin-top:4px}
+button.action{padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:#292929;color:white;font-weight:700}button.gold{background:var(--gold);color:#171717;border-color:var(--gold)}.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1}
+.bar{height:8px;background:#383838;border-radius:20px;overflow:hidden;margin-top:8px}.fill{height:100%;background:var(--gold);width:0}
+.timer{text-align:center;font-size:38px;font-weight:900;font-variant-numeric:tabular-nums;padding:12px}
+input:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
+section[hidden]{display:none}.metric{font-size:26px;font-weight:900}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.weekdots{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}.dot{background:#292929;padding:9px 2px;border-radius:8px}
+ul,ol{padding-left:22px;line-height:1.65}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:600px){.wrap{padding:22px}.title{font-size:34px}.day{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0 4px">
+<div class="brand">YOUR PERSONAL TRAINING SYSTEM</div><div class="title">BELL FITNESS</div><div class="sub">STRENGTH • DISCIPLINE • TRANSFORMATION</div>
+<div class="stats"><div class="stat"><b>45</b><span>MINUTES</span></div><div class="stat"><b>7</b><span>DAY PLAN</span></div><div class="stat"><b>185</b><span>GOAL (LB)</span></div></div>
+</div></header>
+<div class="wrap">
+<nav><button class="tab active" data-tab="workout">WORKOUT</button><button class="tab" data-tab="progress">PROGRESS</button><button class="tab" data-tab="plan">MY PLAN</button></nav>
+<section id="workout">
+<div class="row" style="margin-top:16px"><div><b>Choose your training day</b><div class="muted" style="font-size:12px">Your original seven-day schedule</div></div></div>
+<div class="days" id="days"></div>
+<div class="panel">
+<div class="row"><div><div class="muted" id="daylabel" style="font-size:11px;font-weight:800">MONDAY</div><h2 id="workoutname" style="margin:3px 0">Lower + chest</h2><div class="muted" id="workouttype" style="font-size:12px">Strength training</div></div><span class="tag" id="intensity">HEAVY</span></div>
+<div class="row" style="font-size:12px;margin-top:18px"><span>Workout completion</span><b id="percent">0%</b></div><div class="bar"><div class="fill" id="bar"></div></div>
+<div id="exercises"></div>
+<div class="actions"><button class="action" id="resetday">Reset day</button><button class="action gold" id="finish">Finish workout ✓</button></div><p id="note" class="muted" style="font-size:11px">Check off each exercise as you complete it.</p>
+</div>
+<div class="panel"><b>45-minute workout timer</b><div class="timer" id="clock">45:00</div><div class="actions"><button class="action gold" id="starttimer">Start</button><button class="action" id="resettimer">Reset</button></div></div>
+</section>
+<section id="progress" hidden>
+<h2>Your progress</h2><p class="muted" style="font-size:13px">Your entries are saved on this device/browser.</p>
+<div class="grid2"><div class="panel"><div class="muted" style="font-size:11px">WORKOUTS COMPLETED</div><div class="metric" id="total">0</div></div><div class="panel"><div class="muted" style="font-size:11px">THIS WEEK</div><div class="metric" id="weekcount">0/7</div></div></div>
+<div class="panel"><b>Body-weight tracker</b><div class="grid2" style="margin-top:12px"><label class="muted" style="font-size:11px">Starting weight (lb)<input id="starting" type="number" value="210"></label><label class="muted" style="font-size:11px">Goal weight (lb)<input id="goal" type="number" value="185"></label></div><label class="muted" style="display:block;font-size:11px;margin-top:10px">Current weight (lb)<input id="current" type="number" value="210" step=".1"></label><button class="action gold" style="width:100%;margin-top:12px" id="saveweight">Save weigh-in</button><p id="weightresult" class="muted" style="font-size:13px"></p><div id="logs"></div></div>
+<div class="panel"><b>Weekly consistency</b><div class="weekdots" id="weekdots" style="margin-top:12px"></div><div class="bar"><div class="fill" id="weekbar"></div></div><p id="weektext" class="muted" style="font-size:12px"></p></div>
+</section>
+<section id="plan" hidden>
+<h2>Your training blueprint</h2>
+<div class="panel"><b>Equipment</b><ul><li>Two adjustable dumbbells, up to 60 lb each</li><li>Adjustable bench</li><li>Bodyweight exercises</li></ul></div>
+<div class="panel"><b>Weekly training split</b><div id="planlist"></div></div>
+<div class="panel"><b>Progression: 8 weeks</b><ol><li>Weeks 1–2: learn movements, start conservatively.</li><li>Weeks 3–4: add reps while maintaining form.</li><li>Weeks 5–6: increase weight slightly when all reps are controlled.</li><li>Weeks 7–8: improve consistency, control and strength.</li></ol></div>
+<div class="panel"><b>Training guidelines</b><ul><li>Warm up for 5 minutes.</li><li>Leave 2–3 good reps in reserve on most sets.</li><li>Rest 60–90 seconds on compound lifts and 45–60 seconds on smaller exercises.</li><li>Take extra recovery when fatigue builds up. Stop for sharp pain.</li></ul></div>
+<div class="panel"><b>Nutrition support</b><p>Use a sustainable calorie deficit, aim for roughly 150–185 g of protein daily, hydrate consistently and target 7–9 hours of sleep. Build meals around eggs, oatmeal, Greek yogurt, chicken, rice, broccoli, sweet potatoes and other nutritious foods.</p></div>
+</section>
+<footer>BELL FITNESS • YOUR JOURNEY, YOUR DISCIPLINE</footer>
+</div>
+<script>
+const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const plans=[
+{short:'Lower + chest',type:'Strength training',level:'HEAVY',items:[['Goblet squats',3,'10–12'],['Dumbbell Romanian deadlifts',3,'10–12'],['Reverse lunges',2,'10 each leg'],['Dumbbell bench press',3,'10–12'],['Push-ups',2,'8–12'],['Calf raises',2,'15–20']]},
+{short:'Back + shoulders + arms',type:'Strength training',level:'HEAVY',items:[['One-arm dumbbell rows',3,'10–12 each'],['Dumbbell shoulder press',3,'10'],['Hammer curls',2,'12'],['Overhead triceps extensions',2,'12'],['Bodyweight squats',2,'15'],['Glute bridges',2,'15']]},
+{short:'Full body',type:'Muscle building',level:'MODERATE',items:[['Bulgarian split squats',2,'8 each'],['Dumbbell bench press',3,'10'],['Bent-over dumbbell rows',3,'10'],['Dumbbell Romanian deadlifts',2,'12'],['Lateral raises',2,'12–15'],['Plank',3,'30 sec']]},
+{short:'Active recovery',type:'Mobility + core',level:'LIGHT',items:[['Easy walk',1,'20 min'],['Hip mobility',1,'5 min'],['Ankle mobility',1,'3 min'],['Shoulder mobility',1,'3 min'],['Bird dogs',2,'10 each'],['Dead bugs',2,'10'],['Gentle stretching',1,'5 min']]},
+{short:'Lower + chest + shoulders',type:'Strength training',level:'HEAVY',items:[['Dumbbell squats',3,'10–12'],['Reverse lunges',2,'10 each'],['Dumbbell hip thrusts',3,'12'],['Dumbbell bench press',3,'10'],['Lateral raises',2,'15'],['Calf raises',2,'20']]},
+{short:'Upper + lower support',type:'Muscle building',level:'MODERATE',items:[['Dumbbell bench press',3,'10–12'],['One-arm dumbbell rows',3,'12 each'],['Dumbbell curls',2,'12'],['Triceps extensions',2,'12'],['Bodyweight lunges',2,'10 each'],['Glute bridges',2,'15']]},
+{short:'Conditioning',type:'Athletic fitness',level:'LIGHT',items:[['Bodyweight squats',2,'15'],['Push-ups',2,'8–10'],['Mountain climbers',2,'20'],['Reverse lunges',2,'10 each'],['Plank',2,'30 sec'],['Brisk walking',1,'2 min']]}
+];
+const $=id=>document.getElementById(id);let selected=0,done=JSON.parse(localStorage.bellDone||'{}'),completed=JSON.parse(localStorage.bellCompleted||'{}'),weights=JSON.parse(localStorage.bellWeights||'[]'),timer=2700,interval=null;
+function persist(){localStorage.bellDone=JSON.stringify(done);localStorage.bellCompleted=JSON.stringify(completed);localStorage.bellWeights=JSON.stringify(weights)}
+function renderDays(){$('days').innerHTML=names.map((n,i)=>`<button class="day ${i===selected?'active':''}" data-day="${i}">${n.slice(0,3)}<small>${completed[i]?'✓':'○'}</small></button>`).join('')}
+function renderWorkout(){let p=plans[selected];$('daylabel').textContent=names[selected].toUpperCase();$('workoutname').textContent=p.short;$('workouttype').textContent=p.type;$('intensity').textContent=p.level;$('exercises').innerHTML=p.items.map((e,i)=>{let k=selected+'-'+i,v=done[k]||{};return `<div class="exercise"><div class="exhead"><input type="checkbox" data-check="${k}" ${v.checked?'checked':''}><div style="flex:1"><div class="exname">${e[0]}</div><div class="detail">${e[1]} sets × ${e[2]} reps</div></div></div><div class="fields"><label>Weight (lb)<input type="number" min="0" placeholder="Enter load" data-weight="${k}" value="${v.weight||''}"></label><label>Reps completed<input type="text" placeholder="${e[2]}" data-reps="${k}" value="${v.reps||''}"></label></div></div>`}).join('');updateProgress()}
+function updateProgress(){let n=plans[selected].items.filter((e,i)=>done[selected+'-'+i]?.checked).length,p=Math.round(n/plans[selected].items.length*100);$('percent').textContent=p+'%';$('bar').style.width=p+'%'}
+function renderProgress(){let total=Object.values(completed).filter(Boolean).length,week=names.filter((n,i)=>completed[i]).length;$('total').textContent=total;$('weekcount').textContent=week+'/7';$('weekdots').innerHTML=names.map((n,i)=>`<div><div class="muted" style="font-size:11px">${n[0]}</div><div class="dot">${completed[i]?'✓':'·'}</div></div>`).join('');$('weekbar').style.width=week/7*100+'%';$('weektext').textContent=week+' of 7 sessions completed.';let cur=Number($('current').value||210),goal=Number($('goal').value||185);$('weightresult').textContent=Math.max(0,cur-goal).toFixed(1)+' lb to your goal weight.';$('logs').innerHTML=weights.slice(-6).reverse().map(w=>`<div class="row" style="padding:7px 0;border-top:1px solid var(--line);font-size:13px"><span>${w.date}</span><b>${w.value} lb</b></div>`).join('')}
+function renderPlan(){$('planlist').innerHTML=plans.map((p,i)=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span><b>${names[i]}</b><br><small class="muted">${p.short}</small></span><span class="tag">${p.level}</span></div>`).join('')}
+function choose(i){selected=i;renderDays();renderWorkout()}
+$('days').addEventListener('click',e=>{let b=e.target.closest('[data-day]');if(b)choose(+b.dataset.day)});
+$('exercises').addEventListener('change',e=>{let k=e.target.dataset.check||e.target.dataset.weight||e.target.dataset.reps;if(!k)return;done[k]=done[k]||{};if(e.target.dataset.check!==undefined)done[k].checked=e.target.checked;if(e.target.dataset.weight!==undefined)done[k].weight=e.target.value;if(e.target.dataset.reps!==undefined)done[k].reps=e.target.value;persist();renderWorkout()});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));['workout','progress','plan'].forEach(id=>$(id).hidden=id!==b.dataset.tab);if(b.dataset.tab==='progress')renderProgress()}));
+$('resetday').onclick=()=>{plans[selected].items.forEach((e,i)=>delete done[selected+'-'+i]);delete completed[selected];persist();renderDays();renderWorkout();$('note').textContent='Day reset.'};
+$('finish').onclick=()=>{let n=plans[selected].items.filter((e,i)=>done[selected+'-'+i]?.checked).length;if(n!==plans[selected].items.length){$('note').textContent=`Check off all ${plans[selected].items.length} exercises first (${n} completed).`;return}completed[selected]=true;persist();renderDays();renderProgress();$('note').textContent='Workout completed. Great work!'};
+$('saveweight').onclick=()=>{let v=Number($('current').value);if(v>0){weights.push({value:v,date:new Date().toLocaleDateString()});persist();renderProgress()}};
+$('current').onchange=renderProgress;$('goal').onchange=renderProgress;
+$('starttimer').onclick=()=>{if(interval){clearInterval(interval);interval=null;$('starttimer').textContent='Resume';return}if(timer<=0)timer=2700;$('starttimer').textContent='Pause';interval=setInterval(()=>{timer=Math.max(0,timer-1);$('clock').textContent=String(Math.floor(timer/60)).padStart(2,'0')+':'+String(timer%60).padStart(2,'0');if(!timer){clearInterval(interval);interval=null;$('starttimer').textContent='Start'}},1000)};
+$('resettimer').onclick=()=>{clearInterval(interval);interval=null;timer=2700;$('clock').textContent='45:00';$('starttimer').textContent='Start'};
+renderDays();renderWorkout();renderPlan();renderProgress();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
